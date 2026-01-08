@@ -55,6 +55,11 @@ class Validadores {
       return 'El correo electronico es obligatorio';
     }
 
+    final partes = valor.split('@');
+  if (partes.length != 2 || partes[1].isEmpty || !partes[1].contains('.')) {
+    return 'El correo debe contener un dominio';
+  }
+
     final RegExp expresionCorreo = RegExp(
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
     );
@@ -70,6 +75,7 @@ class Validadores {
     if (valor.startsWith('.') || valor.endsWith('.')) {
       return 'El correo no puede empezar o terminar con punto';
     }
+    
 
     return null;
   }
